@@ -1,0 +1,34 @@
+{
+  "/": {
+    "title": "Zenvix Technologies | Web Development, AI & Digital Growth",
+    "description": "Zenvix Technologies builds websites, software, AI solutions and digital growth strategies for ambitious businesses."
+  },
+  "/about": {
+    "title": "About Us | Zenvix Technologies",
+    "description": "Meet Zenvix Technologies, a technology and digital growth partner based in Sultanpur, Uttar Pradesh."
+  },
+  "/services": {
+    "title": "IT & Digital Services | Zenvix Technologies",
+    "description": "Explore 13 specialist services across software development, AI, automation, design and digital marketing."
+  },
+  "/projects": {
+    "title": "Projects & Demo Requests | Zenvix Technologies",
+    "description": "Explore the Multi-Tenant Solar CRM, School ERP and AI Chatbot solutions and request a demonstration."
+  },
+  "/process": {
+    "title": "Our Development Process | Zenvix Technologies",
+    "description": "Discover our collaborative five-stage process from discovery and design to development and launch."
+  },
+  "/contact": {
+    "title": "Contact Us | Zenvix Technologies",
+    "description": "Contact Zenvix Technologies in Sultanpur to discuss your software, AI or marketing project or request a demo."
+  },
+  "/privacy": {
+    "title": "Privacy Policy | Zenvix Technologies",
+    "description": "Learn how Zenvix Technologies handles website enquiry information and privacy requests."
+  },
+  "/terms": {
+    "title": "Terms & Conditions | Zenvix Technologies",
+    "description": "Read the terms governing use of the Zenvix Technologies website."
+  }
+}
