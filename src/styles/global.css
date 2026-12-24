@@ -1150,6 +1150,28 @@ a {
   font-weight: 700;
   color: #27364a;
 }
+.contact-form label.sms-consent {
+  display: block;
+  margin: 4px 0 20px;
+  color: #526174;
+  font-size: 11px;
+  line-height: 1.65;
+  font-weight: 500;
+}
+.sms-consent-control {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+}
+.contact-form .sms-consent input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 2px 0 0;
+  padding: 0;
+  accent-color: #3158d8;
+  cursor: pointer;
+}
 .contact-form input,
 .contact-form select,
 .contact-form textarea {

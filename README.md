@@ -122,3 +122,18 @@ python tests/browser_smoke.py
 For production route checks, run `npm run build` and `npm run preview -- --port 4173`, then run `python tests/production_smoke.py` from the project root. If using an existing Chromium executable instead of the Playwright-managed browser, set `CHROMIUM_PATH` to its absolute path. Set `QA_SCREENSHOTS=1` to save optional full-page screenshots in the test directory.
 
 With the production preview running, `python tests/navigation_smoke.py` checks all primary navigation and legal links, all 13 service enquiry buttons, all three demo buttons and mobile menu dismissal.
+
+## SMS consent capture (contact form)
+
+The contact form keeps its existing EmailJS enquiry delivery and now includes an optional, unchecked SMS consent checkbox. If the visitor opts in, the EmailJS template receives these additional parameters:
+
+- `sms_consent` — `Yes` or `No`
+- `sms_phone` — the submitted phone number when consent is `Yes`
+- `sms_consent_timestamp` — ISO 8601 timestamp captured at submission
+- `sms_consent_source` — website origin and contact page path
+
+Add these variables to the EmailJS email template so the consent evidence is included in the enquiry email and retained in the receiving mailbox. The form does not send SMS messages itself.
+
+### Provider integration still required for SMS and STOP/HELP
+
+Actual outbound SMS delivery and inbound `STOP` / `HELP` handling require an SMS provider account and a server-side webhook endpoint. This static Vite frontend intentionally does not pretend to process opt-out keywords or send SMS without a configured provider. After selecting the provider (for example, Telnyx or Twilio), configure its inbound-message webhook to maintain a suppression list for `STOP` and send the approved help response for `HELP`; never send further messages to opted-out numbers.

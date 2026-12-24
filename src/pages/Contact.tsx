@@ -49,11 +49,14 @@ export default function Contact() {
     "idle" | "sending" | "success" | "error"
   >("idle");
   const [feedback, setFeedback] = useState("");
+  const [smsConsent, setSmsConsent] = useState(false);
+  const [smsConsentError, setSmsConsentError] = useState("");
   const busy = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
   function update(key: keyof Enquiry, value: string) {
     setForm((current) => ({ ...current, [key]: value }));
     setErrors((current) => ({ ...current, [key]: undefined }));
+    if (key === "phone") setSmsConsentError("");
     if (status !== "sending") {
       setStatus("idle");
       setFeedback("");
@@ -66,7 +69,11 @@ export default function Contact() {
     setStatus("idle");
     const problems = validateEnquiry(form, options);
     setErrors(problems);
-    if (Object.keys(problems).length) {
+    const consentProblem = smsConsent && !form.phone.trim()
+      ? "Enter your mobile number to receive SMS messages."
+      : "";
+    setSmsConsentError(consentProblem);
+    if (Object.keys(problems).length || consentProblem) {
       requestAnimationFrame(() =>
         formRef.current
           ?.querySelector<HTMLElement>('[aria-invalid="true"]')
@@ -100,12 +107,18 @@ export default function Contact() {
           phone: form.phone.trim() || "Not provided",
           service: form.service,
           message: form.message.trim(),
+          sms_consent: smsConsent ? "Yes" : "No",
+          sms_phone: smsConsent ? form.phone.trim() : "",
+          sms_consent_timestamp: smsConsent ? new Date().toISOString() : "",
+          sms_consent_source: smsConsent ? window.location.origin + window.location.pathname : "",
         },
         { publicKey: publicKey.trim() },
       );
       setStatus("success");
       setFeedback("Thanks for reaching out. Your message has been sent.");
       setForm(empty);
+      setSmsConsent(false);
+      setSmsConsentError("");
     } catch {
       setStatus("error");
       setFeedback(
@@ -250,7 +263,7 @@ export default function Contact() {
                   type="tel"
                   value={form.phone}
                   onChange={(e) => update("phone", e.target.value)}
-                  placeholder="+91 00000 00000"
+                  placeholder="+1 555 123 4567 or +91 00000 00000"
                   autoComplete="tel"
                   maxLength={20}
                   {...accessibility("phone")}
@@ -286,6 +299,25 @@ export default function Contact() {
                   {...accessibility("message")}
                 />
                 {fieldError("message")}
+              </label>
+              <label className="sms-consent">
+                <span className="sms-consent-control">
+                  <input
+                    type="checkbox"
+                    name="sms_consent"
+                    checked={smsConsent}
+                    onChange={(event) => {
+                      setSmsConsent(event.target.checked);
+                      setSmsConsentError("");
+                    }}
+                  />
+                  <span>
+                    I agree to receive SMS messages from Zenvix Technologies regarding my service enquiries, updates and follow-ups. Message frequency may vary. Message and data rates may apply. Reply STOP to opt out or HELP for assistance. Consent is not a condition of purchase.
+                  </span>
+                </span>
+                {smsConsentError && (
+                  <small className="field-error" role="alert">{smsConsentError}</small>
+                )}
               </label>
             </fieldset>
             <button

@@ -5,10 +5,18 @@ export type Enquiry = {
   service: string;
   message: string;
 };
-export const validPhone = (value: string) =>
-  /^[+()\d\s.-]{7,20}$/.test(value) &&
-  value.replace(/\D/g, "").length >= 7 &&
-  value.replace(/\D/g, "").length <= 15;
+// Accept common international formatting while enforcing the E.164 digit limit.
+// A leading + is recommended (for example +1 for the US/Canada).
+export const validPhone = (value: string) => {
+  const trimmed = value.trim();
+  const digits = trimmed.replace(/\D/g, "");
+  return (
+    /^[+]?[-()\d\s.]+$/.test(trimmed) &&
+    digits.length >= 7 &&
+    digits.length <= 15 &&
+    !/^[+]?0+$/.test(trimmed.replace(/[\s().-]/g, ""))
+  );
+};
 export function validateEnquiry(form: Enquiry, options: string[]) {
   const errors: Partial<Enquiry> = {};
   if (form.name.trim().length < 2) errors.name = "Please enter your name.";
